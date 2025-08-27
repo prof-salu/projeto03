@@ -1,20 +1,33 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import {SafeAreaView, ScrollView, Text, StyleSheet} from 'react-native';
+import CardTarefa from './src/componentes/CardTarefa';
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+export default function App(){
+  return(
+    <SafeAreaView style={styles.principal}>
+      <ScrollView style={styles.scroll}>
+        <CardTarefa 
+          titulo={'Prova de React Native'}
+          descricao={'Estudar para a prova na terça.'}
+          status={'Finalizado'}/>
+
+        <CardTarefa 
+          titulo={'Feira da Glória'}
+          descricao={'Ir na feira da glória no sábado.'}
+          status={'Cancelado'}/>
+
+        <CardTarefa 
+          titulo={'Supermercado'}
+          descricao={'Promoção da carne.'}
+          status={'Em andamento'}/>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  principal: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  }, scroll: {
+    padding: 20,
+  }
+})
